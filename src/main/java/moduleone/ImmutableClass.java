@@ -1,10 +1,10 @@
 package moduleone;
 
-final class Main {
+final class ImmutableClass {
 
     private final ChangeableClass changeableClass;
 
-    public Main(ChangeableClass changeableClass) {
+    public ImmutableClass(ChangeableClass changeableClass) {
         this.changeableClass = new ChangeableClass(changeableClass);
     }
 
