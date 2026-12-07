@@ -1,0 +1,20 @@
+Ivan
+Clean Code;Robert Martin;2008;464
+Effective Java;Joshua Bloch;2018;416
+Java Programming;Herbert Schildt;1998;1200
+Head First Java;Kathy Sierra;2022;720
+Thinking in Java;Bruce Eckel;2006;1150
+
+Petr
+The Hobbit;J.R.R. Tolkien;1937;310
+Harry Potter;J.K. Rowling;2001;500
+Spring in Action;Craig Walls;2020;520
+Java Core;Cay Horstmann;2019;800
+Algorithms;Robert Sedgewick;2011;976
+
+Anna
+1984;George Orwell;1949;328
+The Da Vinci Code;Dan Brown;2003;489
+Refactoring;Martin Fowler;2018;448
+Java Concurrency;Brian Goetz;2006;384
+Design Patterns;Erich Gamma;2004;395
