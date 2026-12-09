@@ -1,5 +1,7 @@
 package ru.aston.hometask.modulethree;
 
+import ru.aston.hometask.modulethree.builder.Computer;
+import ru.aston.hometask.modulethree.builder.ComputerBuilder;
 import ru.aston.hometask.modulethree.chain.AuthenticationHandler;
 import ru.aston.hometask.modulethree.chain.AuthorizationHandler;
 import ru.aston.hometask.modulethree.chain.ContentHandler;
@@ -37,5 +39,29 @@ public class Main {
 
         System.out.println("\nТретий запрос:");
         authentication.handle("user");
+
+        Computer computer = new ComputerBuilder()
+                .processor("Intel Core i7")
+                .ram(32)
+                .storage(1000)
+                .graphicsCard("NVIDIA RTX 4070")
+                .build();
+
+        Computer officeComputer = new ComputerBuilder()
+                .processor("Intel Core i5")
+                .ram(16)
+                .storage(512)
+                .build();
+
+        Computer gamingComputer = new ComputerBuilder()
+                .processor("AMD Ryzen 7")
+                .ram(32)
+                .storage(2000)
+                .graphicsCard("NVIDIA RTX 4080")
+                .build();
+
+        System.out.println(computer);
+        System.out.println(officeComputer);
+        System.out.println(gamingComputer);
     }
 }
