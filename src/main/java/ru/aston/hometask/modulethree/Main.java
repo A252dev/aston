@@ -5,6 +5,10 @@ import ru.aston.hometask.modulethree.builder.ComputerBuilder;
 import ru.aston.hometask.modulethree.chain.AuthenticationHandler;
 import ru.aston.hometask.modulethree.chain.AuthorizationHandler;
 import ru.aston.hometask.modulethree.chain.ContentHandler;
+import ru.aston.hometask.modulethree.decorator.Coffee;
+import ru.aston.hometask.modulethree.decorator.MilkDecorator;
+import ru.aston.hometask.modulethree.decorator.SimpleCoffee;
+import ru.aston.hometask.modulethree.decorator.SugarDecorator;
 import ru.aston.hometask.modulethree.proxy.Image;
 import ru.aston.hometask.modulethree.proxy.ImageProxy;
 import ru.aston.hometask.modulethree.strategy.CardPayment;
@@ -75,5 +79,22 @@ public class Main {
 
         System.out.println("\nВторой вызов:");
         image.display();
+
+
+        Coffee coffee = new SimpleCoffee();
+
+        System.out.println(coffee.getDescription());
+        System.out.println("Стоимость: " + coffee.getCost());
+
+        Coffee coffeeWithMilk = new MilkDecorator(coffee);
+
+        System.out.println("\n" + coffeeWithMilk.getDescription());
+        System.out.println("Стоимость: " + coffeeWithMilk.getCost());
+
+        Coffee coffeeWithMilkAndSugar =
+                new SugarDecorator(coffeeWithMilk);
+
+        System.out.println("\n" + coffeeWithMilkAndSugar.getDescription());
+        System.out.println("Стоимость: " + coffeeWithMilkAndSugar.getCost());
     }
 }
