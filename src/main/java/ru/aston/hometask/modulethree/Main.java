@@ -5,6 +5,8 @@ import ru.aston.hometask.modulethree.builder.ComputerBuilder;
 import ru.aston.hometask.modulethree.chain.AuthenticationHandler;
 import ru.aston.hometask.modulethree.chain.AuthorizationHandler;
 import ru.aston.hometask.modulethree.chain.ContentHandler;
+import ru.aston.hometask.modulethree.proxy.Image;
+import ru.aston.hometask.modulethree.proxy.ImageProxy;
 import ru.aston.hometask.modulethree.strategy.CardPayment;
 import ru.aston.hometask.modulethree.strategy.CashPayment;
 import ru.aston.hometask.modulethree.strategy.PaymentService;
@@ -63,5 +65,15 @@ public class Main {
         System.out.println(computer);
         System.out.println(officeComputer);
         System.out.println(gamingComputer);
+
+
+        Image image = new ImageProxy("photo.jpg");
+        System.out.println("Изображение создано.");
+
+        System.out.println("\nПервый вызов:");
+        image.display();
+
+        System.out.println("\nВторой вызов:");
+        image.display();
     }
 }
