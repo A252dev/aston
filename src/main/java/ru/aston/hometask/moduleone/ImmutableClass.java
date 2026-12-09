@@ -30,7 +30,7 @@ public final class ImmutableClass {
 
         return Objects.equals(
                 mutableClass.getName(),
-                this.mutableClass.getName()
+                that.mutableClass.getName()
         );
     }
 
