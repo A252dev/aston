@@ -1,5 +1,8 @@
 package ru.aston.hometask.modulethree;
 
+import ru.aston.hometask.modulethree.adapter.AdvancedAudioPlayer;
+import ru.aston.hometask.modulethree.adapter.AudioPlayer;
+import ru.aston.hometask.modulethree.adapter.AudioPlayerAdapter;
 import ru.aston.hometask.modulethree.builder.Computer;
 import ru.aston.hometask.modulethree.builder.ComputerBuilder;
 import ru.aston.hometask.modulethree.chain.AuthenticationHandler;
@@ -96,5 +99,12 @@ public class Main {
 
         System.out.println("\n" + coffeeWithMilkAndSugar.getDescription());
         System.out.println("Стоимость: " + coffeeWithMilkAndSugar.getCost());
+
+
+        AudioPlayer player = new AudioPlayerAdapter(
+                new AdvancedAudioPlayer()
+        );
+
+        player.play("movie.mp4");
     }
 }
