@@ -1,4 +1,4 @@
-package moduletwo;
+package ru.aston.hometask.moduletwo;
 
 import java.io.BufferedReader;
 import java.io.IOException;
