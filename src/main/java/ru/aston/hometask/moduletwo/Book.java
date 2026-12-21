@@ -2,12 +2,12 @@ package ru.aston.hometask.moduletwo;
 
 import java.util.Objects;
 
-class Book implements Comparable<Book> {
+public class Book {
 
-    private String title;
-    private int pages;
-    private int releaseYear;
-    private String author;
+    private final String title;
+    private final int pages;
+    private final int releaseYear;
+    private final String author;
 
     public Book(String title, String author, int releaseYear, int pages) {
         this.title = title;
@@ -16,17 +16,20 @@ class Book implements Comparable<Book> {
         this.author = author;
     }
 
+    public String getTitle() {
+        return title;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+
     public int getPages() {
         return pages;
     }
 
     public int getReleaseYear() {
         return releaseYear;
-    }
-
-    @Override
-    public int compareTo(Book book) {
-        return Integer.compare(this.pages, book.pages);
     }
 
     @Override
@@ -39,23 +42,24 @@ class Book implements Comparable<Book> {
             return false;
         }
 
-        return releaseYear == book.releaseYear && pages == book.pages
-                && Objects.equals(title, book.title) &&
-                Objects.equals(author, book.author);
-    }
-
-    @Override
-    public String toString() {
-        return "Book{" +
-                "title='" + title + "\'" +
-                ", releaseDate='" + releaseYear + "\'" +
-                ", author='" + author + "\'" +
-                ", pages='" + pages +
-                '}';
+        return releaseYear == book.releaseYear
+                && pages == book.pages
+                && Objects.equals(title, book.title)
+                && Objects.equals(author, book.author);
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(title, author, releaseYear, pages);
+    }
+
+    @Override
+    public String toString() {
+        return "Book{" +
+                "title='" + title + '\'' +
+                ", releaseYear=" + releaseYear +
+                ", author='" + author + '\'' +
+                ", pages=" + pages +
+                '}';
     }
 }

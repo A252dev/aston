@@ -2,14 +2,18 @@ package ru.aston.hometask.moduletwo;
 
 import java.util.List;
 
-class Student {
+public class Student {
 
-    private String name;
-    private List<Book> books;
+    private final String name;
+    private final List<Book> books;
 
     public Student(String name, List<Book> books) {
         this.name = name;
         this.books = books;
+    }
+
+    public String getName() {
+        return name;
     }
 
     public List<Book> getBooks() {
@@ -19,9 +23,8 @@ class Student {
     @Override
     public String toString() {
         return "Student{" +
-                "name='" + name + "\'" +
+                "name='" + name + '\'' +
                 ", books=" + books +
                 '}';
-
     }
 }
