@@ -1,9 +1,14 @@
 package ru.aston.hometask.moduletwo;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import java.util.Comparator;
 import java.util.List;
 
 public class Main {
+
+    private static final Logger logger =
+            LoggerFactory.getLogger(Main.class);
 
     private static final int MIN_RELEASE_YEAR = 2000;
     private static final int BOOKS_LIMIT = 3;
@@ -12,10 +17,20 @@ public class Main {
 
         StudentFileReader studentFileReader = new StudentFileReader();
 
-        List<Student> students = studentFileReader.read("/students.txt");
+        List<Student> students;
+
+        try {
+            students = studentFileReader.read("/students.txt");
+        } catch (StudentFileReadException e) {
+            logger.error("Ошибка при загрузке студентов", e);
+            return;
+        }
+
+        students.forEach(student ->
+                logger.info("Загружен студент: {}", student)
+        );
 
         students.stream()
-                .peek(System.out::println)
                 .map(Student::getBooks)
                 .flatMap(List::stream)
                 .sorted(Comparator.comparingInt(Book::getPages))
@@ -25,8 +40,8 @@ public class Main {
                 .map(Book::getReleaseYear)
                 .findFirst()
                 .ifPresentOrElse(
-                        System.out::println,
-                        () -> System.out.println("Книга не найдена")
+                        year -> logger.info("Год выпуска книги: {}", year),
+                        () -> logger.info("Книга не найдена")
                 );
     }
 }

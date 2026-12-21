@@ -1,5 +1,8 @@
 package ru.aston.hometask.moduletwo;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -10,7 +13,12 @@ import java.util.List;
 
 public class StudentFileReader {
 
+    private static final Logger logger =
+            LoggerFactory.getLogger(StudentFileReader.class);
+
     public List<Student> read(String fileName) {
+
+        logger.info("Начало чтения файла: {}", fileName);
 
         List<Student> students = new ArrayList<>();
 
@@ -57,6 +65,9 @@ public class StudentFileReader {
                     "Ошибка при чтении файла: " + fileName, e
             );
         }
+
+        logger.info("Чтение файла завершено. Загружено студентов: {}",
+                students.size());
 
         return students;
     }
